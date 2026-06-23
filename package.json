@@ -1,0 +1,37 @@
+{
+  "name": "proofmesh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A paid, composable verification agent for the CROO Agent Protocol.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "demo": "tsx src/demo.ts",
+    "provider": "tsx src/croo-provider.ts",
+    "requester": "tsx src/croo-requester.ts",
+    "evidence-provider": "tsx src/evidence-provider.ts",
+    "recover-order": "tsx src/complete-proofmesh-order.ts",
+    "preflight-upstream": "tsx src/preflight-upstream.ts",
+    "deliver-demo-order": "tsx src/deliver-demo-order.ts",
+    "check-provider-balance": "tsx src/check-provider-balance.ts",
+    "check": "tsc --noEmit",
+    "build": "tsc"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@ai-sdk/groq": "^3.0.42",
+    "@ai-sdk/openai": "^3.0.73",
+    "@croo-network/sdk": "^0.1.0",
+    "ai": "^6.0.208",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProofMesh — Verification Packs for Agents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="ProofMesh home"><span class="brand-mark">P</span> ProofMesh</a>
+        <div id="network-status" class="status"><span class="status-dot"></span> Checking runtime mode…</div>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">PAID, COMPOSABLE AGENT VERIFICATION</p>
+        <h1>Before your agent acts, <em>verify.</em></h1>
+        <p class="hero-copy">ProofMesh turns a claim into a structured evidence pack that another agent can purchase, inspect, and reuse.</p>
+        <div class="flow" aria-label="ProofMesh agent flow">
+          <span>Requester agent</span><b>→</b><span class="flow-active">ProofMesh</span><b>→</b><span>Evidence agents</span><b>→</b><span>Verification Pack</span>
+        </div>
+      </section>
+
+      <section id="mode-banner" class="mode-banner" aria-live="polite"></section>
+
+      <section class="proof-board" aria-label="CAP composability overview">
+        <div class="board-heading">
+          <div><p class="eyebrow">CAP ORDER GRAPH</p><h2>One purchase, three independent checks.</h2></div>
+          <span class="network-pill"><i></i> CROO CAP ready</span>
+        </div>
+        <div class="agent-rail">
+          <article class="agent-node buyer-node"><span class="node-kicker">BUYER</span><strong>Requester Agent</strong><small>pays 0.10 USDC</small></article>
+          <span class="rail-arrow">→</span>
+          <article class="agent-node proof-node"><span class="node-kicker">ORCHESTRATOR</span><strong>ProofMesh</strong><small>conflict-aware synthesis</small></article>
+          <span class="rail-arrow">→</span>
+          <div class="evidence-nodes">
+            <article class="mini-node"><span>01</span><strong>SourceScout</strong><small>public-source retrieval</small></article>
+            <article class="mini-node"><span>02</span><strong>ClaimChecker</strong><small>claim consistency</small></article>
+            <article class="mini-node"><span>03</span><strong>RiskLens</strong><small>disclosure scan</small></article>
+          </div>
+        </div>
+        <div class="board-footer"><span>Structured deliverable: cited Verification Pack</span><span>•</span><span>Sequential upstream settlement</span><span>•</span><span>Demo fixtures are visibly labelled</span></div>
+      </section>
+
+      <section class="workspace">
+        <form id="verification-form" class="card request-card">
+          <div class="card-heading">
+            <div><p class="eyebrow">LOCAL SANDBOX · NO PAYMENT</p><h2>Try an evidence bundle</h2></div>
+            <span class="price">0 USDC</span>
+          </div>
+          <label>Project name<input name="projectName" placeholder="e.g. Uniswap Protocol" required minlength="2" maxlength="120" /></label>
+          <label>Project URL<input name="projectUrl" type="url" placeholder="https://project.example" required /></label>
+          <label>Additional evidence URLs <span class="optional">up to 4, one per line</span><textarea name="evidenceUrlsText" rows="3" placeholder="https://github.com/example/project&#10;https://docs.example.com/security"></textarea></label>
+          <label>Claim<textarea name="claim" required minlength="10" maxlength="1000" placeholder="State the specific claim you want to verify."></textarea></label>
+          <label>Requester <span class="optional">optional</span><input name="requestedBy" placeholder="Local demo requester" /></label>
+          <button id="submit-button" type="submit">Generate verification pack <span>↗</span></button>
+          <p class="form-note">Local sandbox: this form can analyze the supplied public sources but never spends USDC or creates a CROO order. Real Buyer orders happen through the CROO Agent Store and are shown below via Live Evidence Import.</p>
+        </form>
+
+        <article id="result" class="card result-card" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon">✦</span>
+            <h2>Your local verification preview will appear here</h2>
+            <p>Analyze public sources without spending USDC. Purchase a real ProofMesh order through the CROO Store, then import its receipt below.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="trust-grid">
+        <article><span class="trust-number">3</span><div><strong>Specialist agents</strong><p>Evidence retrieval, consistency checking, and risk scanning are separately purchasable CAP services.</p></div></article>
+        <article><span class="trust-number">JSON</span><div><strong>Machine-readable delivery</strong><p>Every pack includes provenance, confidence, citations, disagreements, and a stable schema version.</p></div></article>
+        <article><span class="trust-number">CAP</span><div><strong>Payment-bound workflow</strong><p>ProofMesh accepts a paid order before producing a deliverable; orchestration is never hidden in the UI.</p></div></article>
+      </section>
+
+      <section class="import-card">
+        <div><p class="eyebrow">LIVE EVIDENCE IMPORT</p><h2>Bring a real CAP order into the demo.</h2><p>Paste an order ID you are authorized to inspect. ProofMesh reads it through the Buyer or Provider view, then renders its CROO receipt and delivery. Lookup is read-only: it can never initiate payment.</p><p class="input-hint">For the clearest next test, ask a Buyer to send: <code>{"projectName":"…","projectUrl":"https://…","claim":"…"}</code></p></div>
+        <form id="cap-order-form" class="cap-order-form">
+          <label for="cap-order-id">CAP order ID<input id="cap-order-id" name="orderId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" required /></label>
+          <button type="submit">Inspect real order <span>↗</span></button>
+        </form>
+        <div id="cap-order-result" class="cap-order-result" aria-live="polite"></div>
+      </section>
+
+      <section class="history-card">
+        <div class="history-heading"><div><p class="eyebrow">PILOT EVIDENCE LOG</p><h2>Order history and tester feedback</h2><p>Saved on this local ProofMesh server and mirrored in this browser. Export the log after a real test to retain order IDs and voluntary tester notes for your submission.</p></div><button id="export-history" type="button" class="secondary-button">Export JSON</button></div>
+        <div id="order-history" class="order-history"></div>
+        <form id="feedback-form" class="feedback-form">
+          <label>CAP order ID<input id="feedback-order-id" name="orderId" placeholder="Import an order above first" required /></label>
+          <label>Tester rating<select name="rating" required><option value="">Choose a rating</option><option value="5">5 — very clear</option><option value="4">4 — clear</option><option value="3">3 — usable with friction</option><option value="2">2 — confusing</option><option value="1">1 — blocked</option></select></label>
+          <label class="feedback-note">What worked or felt confusing?<textarea name="note" maxlength="600" placeholder="Optional, voluntary tester feedback. Do not include keys or personal data."></textarea></label>
+          <button type="submit">Save tester feedback</button>
+        </form>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

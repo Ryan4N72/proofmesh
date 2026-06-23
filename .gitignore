@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/*.json
+.DS_Store
+*.log
+proofmesh-pilot-evidence.json
+.agents/
