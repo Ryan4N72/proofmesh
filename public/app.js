@@ -10,6 +10,12 @@ const networkStatus = document.querySelector("#network-status");
 const modeBanner = document.querySelector("#mode-banner");
 const HISTORY_KEY = "proofmesh-pilot-history-v1";
 
+// Firefox can restore form values after a page refresh from its session cache.
+// The Local Sandbox is intentionally stateless, so every fresh view begins empty.
+window.addEventListener("pageshow", () => {
+  requestAnimationFrame(() => form.reset());
+});
+
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
 }[character]));
