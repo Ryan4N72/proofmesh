@@ -110,6 +110,10 @@ Real Buyers purchase **Verification Pack** from the CROO Agent Store, then paste
 
 `evidenceUrls` is optional, but up to four additional public HTTPS sources make the result more useful. ProofMesh analyzes only the supplied public sources: it does not invent sources, inspect private data, or claim to be an audit, investment recommendation, or oracle of truth.
 
+## Deployment
+
+See the [Railway deployment guide](docs/RAILWAY-DEPLOY.md) for running ProofMesh and its three specialist providers as long-lived cloud services.
+
 ## License
 
 MIT
